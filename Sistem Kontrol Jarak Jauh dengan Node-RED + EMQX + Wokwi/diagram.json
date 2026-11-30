@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "author": "Frinti Desti Annisa",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": -9.6,
+      "left": 72.04,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht1",
+      "top": -114.9,
+      "left": -5.4,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": -99.6,
+      "left": 215,
+      "attrs": { "color": "red" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": -24,
+      "left": 181.85,
+      "rotate": 90,
+      "attrs": { "value": "1000" }
+    }
+  ],
+  "connections": [
+    ["esp:TX", "$serialMonitor:RX", "", []],
+    ["esp:RX", "$serialMonitor:TX", "", []],
+    ["dht1:VCC", "esp:3V3", "red", ["v0"]],
+    ["esp:GND.1", "dht1:GND", "black", ["h0"]],
+    ["esp:2", "led1:A", "green", ["h76.8"]],
+    ["led1:C", "r1:1", "black", ["v0"]],
+    ["r1:2", "esp:GND.2", "black", ["h0"]],
+    ["dht1:SDA", "esp:15", "green", ["v211.2", "h163.3", "v-48"]]
+  ],
+  "dependencies": {}
+}

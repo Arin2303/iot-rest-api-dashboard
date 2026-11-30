@@ -1,0 +1,223 @@
+[
+    {
+        "id": "tab_emqx_wokwi_l1",
+        "type": "tab",
+        "label": "Challenge_EMQX_Wokwi_Level_1",
+        "disabled": false,
+        "info": "Level 1 - monitoring suhu DHT22 dan kontrol LED melalui EMQX"
+    },
+    {
+        "id": "mqtt_in_suhu_wokwi",
+        "type": "mqtt in",
+        "z": "tab_emqx_wokwi_l1",
+        "name": "Terima Suhu Wokwi",
+        "topic": "iot/2410010597/sensor/suhu",
+        "qos": "0",
+        "datatype": "auto",
+        "broker": "broker_emqx_public",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 180,
+        "y": 120,
+        "wires": [
+            [
+                "parse_suhu_wokwi"
+            ]
+        ]
+    },
+    {
+        "id": "parse_suhu_wokwi",
+        "type": "function",
+        "z": "tab_emqx_wokwi_l1",
+        "name": "Ubah Suhu ke Angka",
+        "func": "const suhu = Number(msg.payload);\nif (!Number.isFinite(suhu)) return null;\nmsg.payload = suhu;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 420,
+        "y": 120,
+        "wires": [
+            [
+                "ui_gauge_suhu_wokwi"
+            ]
+        ]
+    },
+    {
+        "id": "ui_gauge_suhu_wokwi",
+        "type": "ui_gauge",
+        "z": "tab_emqx_wokwi_l1",
+        "name": "Gauge Suhu ESP32",
+        "group": "ui_group_emqx_wokwi",
+        "order": 1,
+        "width": 6,
+        "height": 4,
+        "gtype": "gage",
+        "title": "Suhu DHT22",
+        "label": "°C",
+        "format": "{{value}}",
+        "min": 0,
+        "max": "50",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "25",
+        "seg2": "35",
+        "diff": false,
+        "className": "",
+        "x": 680,
+        "y": 120,
+        "wires": []
+    },
+    {
+        "id": "ui_switch_led_wokwi",
+        "type": "ui_switch",
+        "z": "tab_emqx_wokwi_l1",
+        "name": "Kontrol LED Wokwi",
+        "label": "LED ESP32",
+        "tooltip": "Nyalakan atau matikan LED pada ESP32 Wokwi",
+        "group": "ui_group_emqx_wokwi",
+        "order": 2,
+        "width": 6,
+        "height": 1,
+        "passthru": false,
+        "decouple": "false",
+        "topic": "",
+        "topicType": "str",
+        "style": "",
+        "onvalue": "ON",
+        "onvalueType": "str",
+        "offvalue": "OFF",
+        "offvalueType": "str",
+        "animate": true,
+        "className": "",
+        "x": 190,
+        "y": 240,
+        "wires": [
+            [
+                "mqtt_out_led_wokwi"
+            ]
+        ]
+    },
+    {
+        "id": "mqtt_out_led_wokwi",
+        "type": "mqtt out",
+        "z": "tab_emqx_wokwi_l1",
+        "name": "Kirim Perintah LED ke Wokwi",
+        "topic": "iot/2410010597/aktuator/led",
+        "qos": "0",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "broker_emqx_public",
+        "x": 500,
+        "y": 240,
+        "wires": []
+    },
+    {
+        "id": "mqtt_in_status_led_wokwi",
+        "type": "mqtt in",
+        "z": "tab_emqx_wokwi_l1",
+        "name": "Terima Status LED",
+        "topic": "iot/2410010597/status/led",
+        "qos": "0",
+        "datatype": "auto",
+        "broker": "broker_emqx_public",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 180,
+        "y": 340,
+        "wires": [
+            [
+                "ui_text_status_led_wokwi"
+            ]
+        ]
+    },
+    {
+        "id": "ui_text_status_led_wokwi",
+        "type": "ui_text",
+        "z": "tab_emqx_wokwi_l1",
+        "group": "ui_group_emqx_wokwi",
+        "order": 3,
+        "width": 6,
+        "height": 1,
+        "name": "Tampilan Status LED",
+        "label": "Status LED",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 470,
+        "y": 340,
+        "wires": []
+    },
+    {
+        "id": "broker_emqx_public",
+        "type": "mqtt-broker",
+        "name": "EMQX Public",
+        "broker": "broker.emqx.io",
+        "port": "1883",
+        "clientid": "NodeRED-2410010597",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": "4",
+        "keepalive": "60",
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "ui_group_emqx_wokwi",
+        "type": "ui_group",
+        "name": "Monitoring dan Kontrol",
+        "tab": "ui_tab_emqx_wokwi",
+        "order": 1,
+        "disp": true,
+        "width": "12",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "ui_tab_emqx_wokwi",
+        "type": "ui_tab",
+        "name": "IoT Wokwi EMQX",
+        "icon": "dashboard",
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "0f7e1a3e27eb2417",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-dashboard": "3.6.6"
+        }
+    }
+]
